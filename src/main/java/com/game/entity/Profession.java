@@ -9,4 +9,5 @@ public enum Profession {
     NAZGUL,
     WARLOCK,
     DRUID
+
 }

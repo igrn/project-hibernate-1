@@ -1,16 +1,18 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
     <title>RPG Admin Panel</title>
     <meta charset="UTF-8">
-    <meta name="context-path" th:content="@{/}">
-    <link rel="stylesheet" th:href="@{/static/css/style.css}">
-    <link rel="icon" type="image/x-icon" th:href="@{/static/favicon.ico}">
+    <meta name="context-path" content="${pageContext.request.contextPath}">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/style.css">
+    <link rel="icon" type="image/x-icon" href="${pageContext.request.contextPath}/static/favicon.ico">
     <script src=https://code.jquery.com/jquery-3.6.0.min.js></script>
-    <script th:src="@{/static/js/main.js}"></script>
-    <script th:inline="javascript">
-        const races = [[${T(com.game.entity.Race).values()}]];
-        const professions = [[${T(com.game.entity.Profession).values()}]];
+    <script src="${pageContext.request.contextPath}/static/js/main.js"></script>
+    <script>
+        const races = ${requestScope.racesJson};
+        const professions = ${requestScope.professionsJson};
     </script>
 </head>
 <body>
@@ -83,7 +85,8 @@
             </select>
         </div>
         <div class="form-submit-group">
-            <img th:src="@{/static/img/save.png}" alt="Save" id="create-save-btn" class="icon-btn">
+            <img src="${pageContext.request.contextPath}/static/img/save.png"
+                 alt="Save" id="create-save-btn" class="icon-btn">
         </div>
     </div>
 </div>

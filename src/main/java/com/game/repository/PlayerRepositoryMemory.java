@@ -3,7 +3,6 @@ package com.game.repository;
 import com.game.entity.Player;
 import com.game.entity.Profession;
 import com.game.entity.Race;
-import org.springframework.stereotype.Repository;
 
 import java.util.Comparator;
 import java.util.Date;
@@ -12,10 +11,9 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-@Repository(value = "memory")
-public class PlayerRepositoryMemory implements IPlayerRepository {
+public class PlayerRepositoryMemory implements Repository {
 
-    private static final List<Player> storage = new CopyOnWriteArrayList<Player>() {{
+    private static final List<Player> storage = new CopyOnWriteArrayList<>() {{
         add(new Player(1L, "Ниус", "Приходящий Без Шума", Race.HOBBIT, Profession.ROGUE, new Date(1244497480000L), false, 33));
         add(new Player(2L, "Никрашш", "НайтВульф", Race.ORC, Profession.WARRIOR, new Date(1152424240000L), false, 58));
         add(new Player(4L, "Эззэссэль", "шипящая", Race.DWARF, Profession.CLERIC, new Date(1243201400000L), true, 3));
@@ -59,7 +57,7 @@ public class PlayerRepositoryMemory implements IPlayerRepository {
     }};
 
     @Override
-    public List<Player> getAll(int pageNumber, int pageSize) {
+    public List<Player> getPlayers(int pageNumber, int pageSize) {
         return storage.stream()
                 .sorted(Comparator.comparingLong(Player::getId))
                 .skip((long) pageNumber * pageSize)
@@ -69,7 +67,7 @@ public class PlayerRepositoryMemory implements IPlayerRepository {
     }
 
     @Override
-    public int getAllCount() {
+    public int getPlayerCount() {
         return storage.size();
     }
 

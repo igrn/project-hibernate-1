@@ -5,10 +5,11 @@ import com.game.entity.Player;
 import java.util.List;
 import java.util.Optional;
 
-public interface IPlayerRepository {
-    List<Player> getAll(int pageNumber, int pageSize);
+public interface Repository {
 
-    int getAllCount();
+    List<Player> getPlayers(int pageNumber, int pageSize);
+
+    int getPlayerCount();
 
     Player save(Player player);
 

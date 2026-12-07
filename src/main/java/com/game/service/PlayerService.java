@@ -1,93 +1,53 @@
 package com.game.service;
 
+import com.game.common.annotation.Component;
+import com.game.dto.CreatePlayerDto;
+import com.game.dto.EditPlayerDto;
+import com.game.dto.PlayerDto;
 import com.game.entity.Player;
-import com.game.entity.Profession;
-import com.game.entity.Race;
-import com.game.repository.IPlayerRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
+import com.game.mapper.PlayerMapper;
+import com.game.repository.PlayerRepositoryMemory;
+import lombok.RequiredArgsConstructor;
+import org.mapstruct.factory.Mappers;
 
-import java.util.Date;
 import java.util.List;
 
-import static java.util.Objects.isNull;
-import static java.util.Objects.nonNull;
-
-@Service
+@Component
+@RequiredArgsConstructor
 public class PlayerService {
-    private final IPlayerRepository playerRepository;
+    private final PlayerRepositoryMemory playerRepository;
+    private final PlayerMapper playerMapper = Mappers.getMapper(PlayerMapper.class);
 
-    public PlayerService(@Qualifier("db") @Autowired IPlayerRepository playerRepository) {
-        this.playerRepository = playerRepository;
+    public List<PlayerDto> getPlayers(Integer pageNumber, Integer pageSize) {
+        List<Player> players = playerRepository.getPlayers(pageNumber, pageSize);
+        return playerMapper.toDtoList(players);
     }
 
-    public List<Player> getAll(int pageNumber, int pageSize) {
-        return playerRepository.getAll(pageNumber, pageSize);
+    public Integer getPlayerCount() {
+        return playerRepository.getPlayerCount();
     }
 
-    public Integer getAllCount() {
-        return playerRepository.getAllCount();
+    public PlayerDto createPlayer(CreatePlayerDto playerDto) {
+        Player player = playerMapper.toEntity(playerDto);
+        player = playerRepository.save(player);
+        return playerMapper.toDto(player);
     }
 
-    public Player createPlayer(String name, String title, Race race, Profession profession, long birthday, boolean banned, int level) {
-        Player player = new Player();
-        player.setName(name);
-        player.setTitle(title);
-        player.setRace(race);
-        player.setProfession(profession);
-        player.setBirthday(new Date(birthday));
-        player.setBanned(banned);
-        player.setLevel(level);
-
-        return playerRepository.save(player);
-    }
-
-    public Player updatePlayer(long id, String name, String title, Race race, Profession profession, Boolean banned) {
+    public PlayerDto updatePlayer(Long id, EditPlayerDto playerDto) {
         Player player = playerRepository.findById(id).orElse(null);
-        if (isNull(player)) {
-            return null;
-        }
 
-        boolean needUpdate = false;
+        player.setName(playerDto.getName());
+        player.setTitle(playerDto.getTitle());
+        player.setRace(playerDto.getRace());
+        player.setProfession(playerDto.getProfession());
+        player.setBanned(playerDto.getBanned());
 
-        if (!StringUtils.isEmpty(name) && name.length() <= 12) {
-            player.setName(name);
-            needUpdate = true;
-        }
-        if (!StringUtils.isEmpty(title) && title.length() <= 30) {
-            player.setTitle(title);
-            needUpdate = true;
-        }
-        if (nonNull(race)) {
-            player.setRace(race);
-            needUpdate = true;
-        }
-        if (nonNull(profession)) {
-            player.setProfession(profession);
-            needUpdate = true;
-        }
-
-        if (nonNull(banned)) {
-            player.setBanned(banned);
-            needUpdate = true;
-        }
-
-        if (needUpdate) {
-            playerRepository.update(player);
-        }
-
-        return player;
+        player = playerRepository.update(player);
+        return playerMapper.toDto(player);
     }
 
-    public Player delete(long id) {
+    public void deletePlayer(Long id) {
         Player player = playerRepository.findById(id).orElse(null);
-        if (isNull(player)) {
-            return null;
-        }
-
         playerRepository.delete(player);
-        return player;
     }
 }

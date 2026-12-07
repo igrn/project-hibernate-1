@@ -1,26 +1,20 @@
 package com.game.repository;
 
 import com.game.entity.Player;
-import org.springframework.stereotype.Repository;
-
 import jakarta.annotation.PreDestroy;
+
 import java.util.List;
 import java.util.Optional;
 
-@Repository(value = "db")
-public class PlayerRepositoryDB implements IPlayerRepository {
-
-    public PlayerRepositoryDB() {
-
-    }
+public class PlayerRepositoryDB implements Repository {
 
     @Override
-    public List<Player> getAll(int pageNumber, int pageSize) {
+    public List<Player> getPlayers(int pageNumber, int pageSize) {
         return null;
     }
 
     @Override
-    public int getAllCount() {
+    public int getPlayerCount() {
         return 0;
     }
 

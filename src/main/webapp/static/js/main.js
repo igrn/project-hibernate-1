@@ -40,7 +40,7 @@ window.addEventListener('DOMContentLoaded', () => {
     function loadAdminPanel() {
         const pageSize = parseInt($('#page-size').val());
         $.ajax({
-            url: getUrl('/rest/players/count'),
+            url: getUrl('/players/count'),
             method: 'GET',
             success: playerCount => {
                 totalPages = Math.ceil(playerCount / pageSize);
@@ -59,7 +59,7 @@ window.addEventListener('DOMContentLoaded', () => {
     //Fills the player table
     function fetchPlayerTable(page, size) {
         $.ajax({
-            url: getUrl('/rest/players'),
+            url: getUrl('/players'),
             method: 'GET',
             data: {
                 pageNumber: page,
@@ -126,7 +126,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
         if (confirm('Are you sure you want to delete this player?')) {
             $.ajax({
-                url: getUrl(`/rest/players/${playerId}`),
+                url: getUrl(`/players/edit?id=${playerId}`),
                 method: 'DELETE',
                 success: () => loadAdminPanel()
             });
@@ -165,7 +165,7 @@ window.addEventListener('DOMContentLoaded', () => {
             });
             $cell.html($select);
         };
-        makeEditableSelect('.editable-race', races); //see index.html
+        makeEditableSelect('.editable-race', races); //see index.jsp
         makeEditableSelect('.editable-profession', professions);
 
         const $bannedCell = $currentRow.find('.editable-banned');
@@ -191,7 +191,7 @@ window.addEventListener('DOMContentLoaded', () => {
             banned: $currentRow.find('.editable-banned select').val() === 'true'
         };
         $.ajax({
-            url: getUrl(`/rest/players/${playerId}`),
+            url: getUrl(`/players/edit?id=${playerId}`),
             method: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(playerData),
@@ -230,7 +230,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
         $.ajax({
-            url: getUrl('/rest/players'),
+            url: getUrl('/players'),
             method: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(playerData),
