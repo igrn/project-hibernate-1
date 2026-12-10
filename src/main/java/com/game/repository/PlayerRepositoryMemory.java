@@ -1,5 +1,6 @@
 package com.game.repository;
 
+import com.game.common.annotation.Component;
 import com.game.entity.Player;
 import com.game.entity.Profession;
 import com.game.entity.Race;
@@ -11,6 +12,7 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
+@Component
 public class PlayerRepositoryMemory implements Repository {
 
     private static final List<Player> storage = new CopyOnWriteArrayList<>() {{
