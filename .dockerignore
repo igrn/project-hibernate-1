@@ -1,0 +1,38 @@
+### Maven ###
+target/
+
+### Git ###
+.git/
+.github/
+.gitignore
+
+### Docker ###
+*compose*.y*ml
+*Dockerfile*
+.dockerignore
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
+### Eclipse ###
+.settings/
+.classpath
+.project
+
+### NetBeans ###
+/dist/
+/nbbuild/
+/nbdist/
+/nbproject/private/
+
+### VS Code ###
+.vscode/
+
+### Docs ###
+*.md
+
+### OS ###
+*~
+.DS_Store
+Thumbs.db

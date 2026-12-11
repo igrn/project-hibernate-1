@@ -32,4 +32,12 @@ public class PropertiesLoader {
         }
         return value.trim();
     }
+
+    public String get(String key, String envKey) {
+        String envValue = System.getenv(envKey);
+        if (envValue != null && !envValue.isBlank()) {
+            return  envValue;
+        }
+        return get(key);
+    }
 }

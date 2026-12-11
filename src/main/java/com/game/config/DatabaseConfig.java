@@ -47,10 +47,10 @@ public class DatabaseConfig implements AutoCloseable {
     @Bean
     public DataSource dataSource() {
         HikariConfig config = new HikariConfig();
-        config.setJdbcUrl(properties.get(DS_URL));
-        config.setUsername(properties.get(DS_USER));
-        config.setPassword(properties.get(DS_PASSWORD));
-        config.setDriverClassName(properties.get(DS_DRIVER));
+        config.setJdbcUrl(properties.get(DB_URL, ENV_URL));
+        config.setUsername(properties.get(DB_USER, ENV_USER));
+        config.setPassword(properties.get(DB_PASSWORD, ENV_PASSWORD));
+        config.setDriverClassName(properties.get(DB_DRIVER));
         return new HikariDataSource(config);
     }
 
