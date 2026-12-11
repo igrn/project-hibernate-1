@@ -1,21 +1,17 @@
 package com.game.repository;
 
-import com.game.entity.Player;
-
 import java.util.List;
 import java.util.Optional;
 
-public interface Repository {
+public interface Repository<T> {
 
-    List<Player> getPlayers(int pageNumber, int pageSize);
+    List<T> findAll(int pageNumber, int pageSize);
 
-    int getPlayerCount();
+    long getCount();
 
-    Player save(Player player);
+    T save(T entity);
 
-    Player update(Player player);
+    Optional<T> findById(long id);
 
-    Optional<Player> findById(long id);
-
-    void delete(Player player);
+    void delete(T entity);
 }

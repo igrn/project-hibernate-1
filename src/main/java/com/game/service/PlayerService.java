@@ -6,25 +6,24 @@ import com.game.dto.EditPlayerDto;
 import com.game.dto.PlayerDto;
 import com.game.entity.Player;
 import com.game.mapper.PlayerMapper;
-import com.game.repository.PlayerRepositoryMemory;
+import com.game.repository.PlayerRepository;
 import lombok.RequiredArgsConstructor;
-import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
 @Component
 @RequiredArgsConstructor
 public class PlayerService {
-    private final PlayerRepositoryMemory playerRepository;
-    private final PlayerMapper playerMapper = Mappers.getMapper(PlayerMapper.class);
+    private final PlayerRepository playerRepository;
+    private final PlayerMapper playerMapper;
 
     public List<PlayerDto> getPlayers(Integer pageNumber, Integer pageSize) {
-        List<Player> players = playerRepository.getPlayers(pageNumber, pageSize);
+        List<Player> players = playerRepository.findAll(pageNumber, pageSize);
         return playerMapper.toDtoList(players);
     }
 
-    public Integer getPlayerCount() {
-        return playerRepository.getPlayerCount();
+    public Long getPlayerCount() {
+        return playerRepository.getCount();
     }
 
     public PlayerDto createPlayer(CreatePlayerDto playerDto) {
@@ -42,7 +41,7 @@ public class PlayerService {
         player.setProfession(playerDto.getProfession());
         player.setBanned(playerDto.getBanned());
 
-        player = playerRepository.update(player);
+        player = playerRepository.save(player);
         return playerMapper.toDto(player);
     }
 

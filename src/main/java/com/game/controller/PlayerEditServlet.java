@@ -17,7 +17,8 @@ public class PlayerEditServlet extends BaseServlet {
     private final PlayerService playerService;
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req,
+                          HttpServletResponse resp) throws IOException {
         Long id = Long.valueOf(req.getParameter("id"));
         EditPlayerDto playerDto = readJson(req, EditPlayerDto.class);
 
@@ -26,7 +27,8 @@ public class PlayerEditServlet extends BaseServlet {
     }
 
     @Override
-    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) {
+    protected void doDelete(HttpServletRequest req,
+                            HttpServletResponse resp) {
         Long id = Long.valueOf(req.getParameter("id"));
         playerService.deletePlayer(id);
     }

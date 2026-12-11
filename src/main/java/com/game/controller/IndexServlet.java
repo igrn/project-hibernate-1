@@ -10,6 +10,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
+import static com.game.constant.Message.*;
+
 @Servlet("")
 public class IndexServlet extends BaseServlet {
     private String racesJson;
@@ -21,7 +23,7 @@ public class IndexServlet extends BaseServlet {
             racesJson = toJson(Race.values());
             professionsJson = toJson(Profession.values());
         } catch (IOException e) {
-            throw new ServletException("Failed to serialize enums", e);
+            throw new ServletException(CANNOT_SERIALIZE_ENUMS, e);
         }
     }
 

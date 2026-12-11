@@ -18,7 +18,8 @@ public class PlayerServlet extends BaseServlet {
     private final PlayerService playerService;
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doGet(HttpServletRequest req,
+                         HttpServletResponse resp) throws IOException {
         int pageNumber = Integer.parseInt(req.getParameter("pageNumber"));
         int pageSize = Integer.parseInt(req.getParameter("pageSize"));
 
@@ -27,7 +28,8 @@ public class PlayerServlet extends BaseServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req,
+                          HttpServletResponse resp) throws IOException {
         CreatePlayerDto playerDto = readJson(req, CreatePlayerDto.class);
         PlayerDto player = playerService.createPlayer(playerDto);
         writeJson(resp, player);

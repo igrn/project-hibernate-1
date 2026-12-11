@@ -1,8 +1,8 @@
 package com.game.common;
 
 import com.game.common.annotation.Bean;
-import com.game.common.annotation.Component;
 import com.game.common.annotation.Configuration;
+import jakarta.inject.Singleton;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Executable;
@@ -22,7 +22,7 @@ public class DIContainer implements AutoCloseable {
     public void scanFrom(Class<?> rootClass) {
         String basePackage = rootClass.getPackageName();
         PackageScanner
-                .findAnnotatedTypes(basePackage, Component.class)
+                .findAnnotatedTypes(basePackage, Singleton.class)
                 .forEach(this::registerComponent);
     }
 
