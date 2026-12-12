@@ -6,15 +6,15 @@ import lombok.*;
 import java.util.Date;
 
 @NamedQuery(
-        name = "User.getCount",
+        name = "Player.getCount",
         query = "SELECT count(*) FROM Player"
 )
 @Entity
 @Table(name = "player")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Player {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

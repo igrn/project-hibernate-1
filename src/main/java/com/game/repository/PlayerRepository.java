@@ -38,7 +38,7 @@ public class PlayerRepository implements Repository<Player> {
     @Override
     public long getCount() {
         return sessionFactory.fromTransaction(session -> session
-                .createNamedQuery("User.getCount", Long.class)
+                .createNamedQuery("Player.getCount", Long.class)
                 .uniqueResult()
         );
     }

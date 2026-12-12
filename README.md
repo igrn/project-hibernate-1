@@ -16,7 +16,8 @@ This is the primary method. It automatically builds the application image and st
 and web application containers.
 
 #### Prerequisites
-* **Docker** and **Docker Compose** installed
+* **Docker Engine** `23.0+` (with `buildx`) or **Docker Desktop** `4.17+` 
+* **Docker Compose** `v2`
 * Ports **8080** and **5432** available on your host machine
 
 #### Steps to Run

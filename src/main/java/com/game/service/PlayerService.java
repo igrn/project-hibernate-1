@@ -26,21 +26,15 @@ public class PlayerService {
         return playerRepository.getCount();
     }
 
-    public PlayerDto createPlayer(CreatePlayerDto playerDto) {
-        Player player = playerMapper.toEntity(playerDto);
+    public PlayerDto createPlayer(CreatePlayerDto dto) {
+        Player player = playerMapper.toEntity(dto);
         player = playerRepository.save(player);
         return playerMapper.toDto(player);
     }
 
-    public PlayerDto updatePlayer(Long id, EditPlayerDto playerDto) {
+    public PlayerDto updatePlayer(Long id, EditPlayerDto dto) {
         Player player = playerRepository.findById(id).orElse(null);
-
-        player.setName(playerDto.getName());
-        player.setTitle(playerDto.getTitle());
-        player.setRace(playerDto.getRace());
-        player.setProfession(playerDto.getProfession());
-        player.setBanned(playerDto.getBanned());
-
+        playerMapper.updateEntity(dto, player);
         player = playerRepository.save(player);
         return playerMapper.toDto(player);
     }
