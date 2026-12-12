@@ -4,12 +4,12 @@ services:
   postgres:
     image: postgres:18
     container_name: postgres
+    ports:
+      - "5432:5432"
     environment:
       POSTGRES_DB: rpg
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
     volumes:
       - data:/var/lib/postgresql
     healthcheck:
@@ -22,15 +22,15 @@ services:
     build: .
     image: project_rpg:1.0
     container_name: webapp
-    depends_on:
-      postgres:
-        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/rpg
       DB_USER: postgres
       DB_PASSWORD: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   data:

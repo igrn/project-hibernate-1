@@ -97,6 +97,7 @@ hr {
 }
 
 .icon-btn:hover {
+    border-color: #61afef;
     transform: scale(1.15);
     transition: transform 0.1s ease;
 }
@@ -170,8 +171,12 @@ hr {
 }
 
 #create-save-btn {
-    border: 2px solid #61afef;
+    border: 2px solid #4b5263;
     cursor: pointer;
     height: 32px;
     width: 32px;
+}
+
+#create-save-btn:hover {
+    border-color: #61afef;
 }

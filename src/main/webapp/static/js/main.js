@@ -141,13 +141,14 @@ window.addEventListener('DOMContentLoaded', () => {
             .removeClass('edit-btn').addClass('save-btn');
 
         //Text inputs
-        const makeEditableText = (selector) => {
+        const makeEditableText = (selector, maxLength) => {
             const $cell = $currentRow.find(selector);
             const currentText = $cell.text();
-            $cell.html(`<input type="text" value="${currentText}" style="width: 90%;">`);
+            $cell.html(`<input type="text" maxlength="${maxLength}"
+                                     value="${currentText}" style="width: 90%;">`);
         };
-        makeEditableText('.editable-name');
-        makeEditableText('.editable-title');
+        makeEditableText('.editable-name', 12);
+        makeEditableText('.editable-title', 30);
 
         //Enum selections
         const makeEditableSelect = (selector, options) => {
